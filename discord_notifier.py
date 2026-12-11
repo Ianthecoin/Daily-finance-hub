@@ -6,27 +6,29 @@ import datetime
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("discord_notifier")
 
-SPIDEY_RED = 0xE23636
-VENOM_BLUE = 0x00D2FF
-NEUTRAL_YELLOW = 0xF59E0B
+COLOR_EMERALD = 0x10B981
+COLOR_RED = 0xE23636
+COLOR_BLUE = 0x00D2FF
 
 def send_discord_test(webhook_url):
-    """Sends a quick verification message to the Discord channel."""
+    """Sends a clean verification message to the Discord channel."""
     if not webhook_url or not ("discord.com/api/webhooks" in webhook_url or "discordapp.com/api/webhooks" in webhook_url):
         return False, "Webhook 網址格式錯誤，必須包含 discord.com/api/webhooks"
 
+    tw_tz = datetime.timezone(datetime.timedelta(hours=8))
+    now_tw_str = datetime.datetime.now(tw_tz).strftime("%Y-%m-%d %H:%M:%S")
     payload = {
-        "username": "🕷️ 蜘蛛感應戰情室",
+        "username": "每日財經晨報",
         "embeds": [
             {
-                "title": "🎉 Discord 晨報推播連線成功！",
-                "description": "恭喜！您的 Discord Webhook 已成功綁定【蜘蛛感應 - 每日財金戰情室】。\n系統將在每日預定時間自動推送最新市場情報與晨報到此頻道。",
-                "color": VENOM_BLUE,
+                "title": "🎉 Discord 推播連線成功！",
+                "description": "您的 Discord Webhook 已成功綁定【每日財經晨報】。\n系統將在每日預定時間自動推送最新市場情報與重點整理至此頻道。",
+                "color": COLOR_BLUE,
                 "fields": [
-                    {"name": "⏰ 狀態", "value": "連線正常 / 即時推播就緒", "inline": True},
-                    {"name": "📅 測試時間", "value": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), "inline": True}
+                    {"name": "⏰ 狀態", "value": "連線正常 / 排程推播就緒", "inline": True},
+                    {"name": "📅 測試時間 (台灣)", "value": now_tw_str, "inline": True}
                 ],
-                "footer": {"text": "🕷️ 蜘蛛感應戰情室 • Discord 即時推播"}
+                "footer": {"text": "每日財經資訊與研究看板 • 自動推播"}
             }
         ]
     }
@@ -37,11 +39,11 @@ def send_discord_test(webhook_url):
             logger.info("Successfully sent test message to Discord!")
             return True, "測試訊息已成功推播至 Discord！請查看頻道。"
         elif resp.status_code == 401:
-            err = "Discord 拒絕存取 (401 Unauthorized)：您的 Webhook 網址似乎被截斷或不完整。請在 Discord 點擊「複製 Webhook 網址」按鈕重新複製完整網址！"
-            logger.error(f"Discord test failed: {err} (Raw: {resp.text})")
+            err = "Discord 拒絕存取 (401 Unauthorized)：您的 Webhook 網址不完整。請在 Discord 點擊「複製 Webhook 網址」重新複製！"
+            logger.error(f"Discord test failed: {err}")
             return False, err
         elif resp.status_code == 404:
-            err = "找不到該 Webhook (404 Not Found)：該 Webhook 可能已被刪除，請重新在 Discord 建立一個新的 Webhook。"
+            err = "找不到該 Webhook (404 Not Found)：該 Webhook 可能已被刪除，請重新建立。"
             logger.error(f"Discord test failed: {err}")
             return False, err
         else:
@@ -57,46 +59,53 @@ def send_discord_briefing(webhook_url, briefing, market_data=None):
     if not webhook_url or not ("discord.com/api/webhooks" in webhook_url or "discordapp.com/api/webhooks" in webhook_url):
         return False, "Discord Webhook 網址無效"
 
-    title = briefing.get("title", "🕷️ 蜘蛛感應 • 每日財金晨報")
-    date_str = briefing.get("date", datetime.datetime.now().strftime("%Y-%m-%d"))
+    title = briefing.get("title", "每日財經晨報")
+    tw_tz = datetime.timezone(datetime.timedelta(hours=8))
+    date_str = briefing.get("date", datetime.datetime.now(tw_tz).strftime("%Y-%m-%d"))
     sentiment = briefing.get("overall_sentiment", "中性觀望")
     gauge = briefing.get("sentiment_gauge", 50)
     exec_summary = briefing.get("executive_summary", "")
 
-    # Pick embed color based on sentiment
     if "多" in sentiment or "Bullish" in sentiment:
-        color = 0x10B981 # emerald green
+        color = COLOR_EMERALD
     elif "空" in sentiment or "Risk-Off" in sentiment:
-        color = SPIDEY_RED # red
+        color = COLOR_RED
     else:
-        color = VENOM_BLUE # cyan / neutral
+        color = COLOR_BLUE
 
     fields = [
         {
-            "name": "📊 市場情緒氣壓計",
-            "value": f"**{sentiment}** (信心指數: `{gauge}%`)",
+            "name": "📊 市場情緒指標",
+            "value": f"**{sentiment}** (情緒分數: `{gauge}/100`)",
             "inline": False
         },
         {
-            "name": "📝 重點精華導讀",
-            "value": exec_summary[:1000] if exec_summary else "今日市場焦點彙整中...",
+            "name": "📝 重點速覽與跨資產動態",
+            "value": (exec_summary.replace("$--", "即時連線中")[:1000]) if exec_summary else "今日市場焦點整理中...",
             "inline": False
         }
     ]
 
-    # Add 3 Focus Themes
+    cal = briefing.get("macro_calendar", [])
+    if cal:
+        cal_lines = [f"⏰ **{c.get('time')}**：{c.get('event')}\n  ↳ *觀察：{c.get('focus')}*" for c in cal]
+        fields.append({
+            "name": "📅 今日重點時段與行事曆",
+            "value": "\n".join(cal_lines)[:1020],
+            "inline": False
+        })
+
     themes = briefing.get("top_3_focus_themes", [])
     if themes:
         theme_texts = []
         for t in themes:
-            theme_texts.append(f"**{t.get('theme', '')}**\n> {t.get('desc', '')}")
+            theme_texts.append(f"**{t.get('theme', '')}**\n{t.get('desc', '')}")
         fields.append({
-            "name": "🔥 今日三大核心焦點",
-            "value": "\n\n".join(theme_texts)[:1020],
+            "name": "🔍 焦點議題整理",
+            "value": "\n\n".join(theme_texts).replace("$--", "")[:1020],
             "inline": False
         })
 
-    # Add Risk Warnings
     risks = briefing.get("risk_warnings", [])
     if risks:
         fields.append({
@@ -106,14 +115,14 @@ def send_discord_briefing(webhook_url, briefing, market_data=None):
         })
 
     payload = {
-        "username": "🕷️ 蜘蛛感應戰情室",
+        "username": "每日財經晨報",
         "embeds": [
             {
-                "title": f"🕷️ 每日財經與加密情報晨報 ({date_str})",
+                "title": f"📰 {title}",
                 "color": color,
                 "fields": fields,
-                "footer": {"text": "🕷️ 蜘蛛感應 • 每日自動化晨報服務"},
-                "timestamp": datetime.datetime.utcnow().isoformat() + "Z"
+                "footer": {"text": "每日財經資訊與研究看板 • 自動晨報"},
+                "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat()
             }
         ]
     }
@@ -124,7 +133,7 @@ def send_discord_briefing(webhook_url, briefing, market_data=None):
             logger.info("Successfully sent Morning Briefing to Discord!")
             return True, "晨報已成功推送至 Discord！"
         elif resp.status_code == 401:
-            err = "Discord 拒絕存取 (401 Unauthorized)：您的 Webhook 網址不完整。請在 Discord 點擊「複製 Webhook 網址」按鈕取得完整網址！"
+            err = "Discord 拒絕存取 (401 Unauthorized)：您的 Webhook 網址不完整。"
             logger.error(f"Discord push briefing failed: {err}")
             return False, err
         else:

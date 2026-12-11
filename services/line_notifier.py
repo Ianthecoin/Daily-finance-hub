@@ -25,7 +25,7 @@ def send_line_message(token, text_message, user_id=None):
 
     # Truncate text if exceeds LINE 5000 chars limit
     if len(text_message) > 4900:
-        text_message = text_message[:4900] + "\n...(訊息較長，請開啟戰情室觀看完整版)"
+        text_message = text_message[:4900] + "\n...(訊息較長，請開啟看板觀看完整版)"
 
     if user_id:
         url = LINE_PUSH_URL

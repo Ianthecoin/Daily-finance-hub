@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🕷️ 蜘蛛感應 - 每日財金與加密資產新聞 (Spider Sense Finance Hub)</title>
-  <link rel="stylesheet" href="styles.css?v=crypto_sec_v12">
+  <title>🕷️ 蜘蛛感應 - 每日財金新聞 (Daily Finance Hub)</title>
+  <link rel="stylesheet" href="styles.css?v=spidey_header_fit_v4">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
@@ -14,7 +14,7 @@
     <header class="app-header">
       <div class="brand">
         <div class="brand-icon-hero">🕷️</div>
-        <div>
+        <div class="brand-info">
           <h1 class="brand-title">蜘蛛感應 - 每日財金新聞</h1>
           <span class="brand-badge">
             <span class="dot-pulse"></span>
@@ -25,61 +25,63 @@
 
       <div class="header-actions">
         <span class="update-info" id="last-updated-time">最後更新：同步中...</span>
-        <button class="btn btn-primary" id="btn-discord-modal" style="background:#5865F2; border-color:#5865F2; font-weight:700;">
-          <i data-lucide="message-square"></i> 🎮 Discord 推播設定
+
+        <button class="btn btn-journal-action" id="btn-jump-journal">
+          <i data-lucide="book-open"></i> 個人筆記
         </button>
-        <button class="btn btn-outline" id="btn-line-modal" style="border-color:#22c55e; color:#22c55e;">
-          <i data-lucide="bell"></i> LINE 推播
+
+        <button class="btn btn-discord-action" id="btn-discord-modal">
+          <i data-lucide="message-square"></i> Discord
         </button>
-        <button class="btn btn-outline" id="btn-export-modal">
+        <button class="btn btn-export-action" id="btn-export-modal">
           <i data-lucide="share-2"></i> 晨報導出
         </button>
-        <button class="btn btn-primary" id="btn-refresh-data">
+        <button class="btn btn-refresh-action" id="btn-refresh-data">
           <span class="btn-icon-spin" id="spin-icon"><i data-lucide="refresh-cw"></i></span>
-          即時重新整理
+          重新整理
         </button>
       </div>
     </header>
 
-    <!-- Financial & Crypto Research Tools Quick Portal Bar -->
-    <div class="portal-bar">
-      <span class="portal-label">🚀 專業門戶捷徑：</span>
-      <a href="https://finance.biggo.com.tw/" target="_blank" class="portal-link spidey-tv" style="border-color:#3b82f6; color:#60a5fa;" title="前往 BigGo 財經 官方首頁">
-        📊 BigGo 財經 ↗
-      </a>
-      <a href="https://www.theblockbeats.info/" target="_blank" class="portal-link spidey-tv" style="border-color:#f59e0b; color:#fbbf24;" title="前往 律動 BlockBeats 官方首頁">
-        🔥 律動 BlockBeats ↗
-      </a>
-      <a href="https://www.coindesk.com/" target="_blank" class="portal-link spidey-tv" title="前往 CoinDesk 官方主頁">
-        🪙 CoinDesk ↗
-      </a>
-      <a href="https://cointelegraph.com/" target="_blank" class="portal-link spidey-dog" title="前往 Cointelegraph 官方主頁">
-        ⚡ Cointelegraph ↗
-      </a>
-      <a href="https://decrypt.co/" target="_blank" class="portal-link spidey-xq" title="前往 Decrypt 官方網頁">
-        🔓 Decrypt ↗
-      </a>
-      <a href="https://www.sec.gov/news/press-releases" target="_blank" class="portal-link spidey-chip" title="前往 美國 SEC 官方新聞與監管公告">
-        🏛️ 美國 SEC 官網 ↗
-      </a>
-      <a href="https://coinmarketcap.com/" target="_blank" class="portal-link spidey-fugle" title="前往 CoinMarketCap">
-        📊 CoinMarketCap ↗
-      </a>
-      <a href="https://statementdog.com/" target="_blank" class="portal-link spidey-dog" title="前往 財報狗 官方主頁">
-        🐶 財報狗 ↗
-      </a>
-      <a href="https://www.fugle.tw/" target="_blank" class="portal-link spidey-fugle" title="前往 富果 Fugle 官方主頁">
-        🐤 富果 ↗
-      </a>
-      <a href="https://www.cmoney.tw/forum/" target="_blank" class="portal-link spidey-chip" title="前往 CMoney 籌碼K線">
-        📊 籌碼K線 ↗
-      </a>
+    <!-- Quick Financial Portals Bar (Collapsible - 方案二) -->
+    <div class="portal-bar" id="portal-bar">
+      <div class="portal-bar-header">
+        <span class="portal-label">🚀 專業門戶捷徑：</span>
+        <button class="portal-toggle-btn" id="btn-portal-toggle" title="展開或收合捷徑列">
+          <span id="portal-toggle-text">收合 ▴</span>
+        </button>
+      </div>
+      <div class="portal-links-container" id="portal-links-container">
+        <a href="https://finance.biggo.com.tw/" target="_blank" class="portal-link spidey-biggo">📊 BigGo 財經 ↗</a>
+        <a href="https://www.theblockbeats.info/" target="_blank" class="portal-link spidey-blockbeats">🔥 律動 BlockBeats ↗</a>
+        <a href="https://www.coindesk.com/" target="_blank" class="portal-link spidey-coindesk">🟡 CoinDesk ↗</a>
+        <a href="https://cointelegraph.com/" target="_blank" class="portal-link spidey-cointelegraph">⚡ Cointelegraph ↗</a>
+        <a href="https://decrypt.co/" target="_blank" class="portal-link spidey-decrypt">🟣 Decrypt ↗</a>
+        <a href="https://www.sec.gov/news/press-releases" target="_blank" class="portal-link spidey-sec">🏛 美國 SEC 官網 ↗</a>
+        <a href="https://coinmarketcap.com/" target="_blank" class="portal-link spidey-cmc">📊 CoinMarketCap ↗</a>
+        <a href="https://statementdog.com/" target="_blank" class="portal-link spidey-dog">🐶 財報狗 ↗</a>
+        <a href="https://www.fugle.tw/" target="_blank" class="portal-link spidey-fugle">🐤 富果 ↗</a>
+        <a href="https://www.cmoney.tw/forum/" target="_blank" class="portal-link spidey-chip">📊 籌碼K線 ↗</a>
+        <a href="https://www.tradingview.com/chart/" target="_blank" class="portal-link spidey-tv">📈 TradingView ↗</a>
+        <a href="https://www.coinglass.com/zh-TW" target="_blank" class="portal-link spidey-coinglass">🪙 Coinglass 爆倉與費率 ↗</a>
+      </div>
     </div>
+
+    <!-- Real-Time Quant & Derivatives Data Dashboard -->
+    <section class="quant-section">
+      <div class="section-title" style="display:flex; justify-content:space-between; align-items:center;">
+        <span><i data-lucide="activity"></i> 跨市場數據與衍生品看板</span>
+        <span style="font-size:12px; color:var(--text-muted); font-weight:400;">恐懼貪婪指數 • 資金費率 • 台積電 ADR 溢價率 • 美債流動性</span>
+      </div>
+      <div class="quant-grid" id="quant-dashboard-container">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
 
     <!-- Market Indices Ticker Section -->
     <section>
       <div class="section-title">
-        <i data-lucide="trending-up"></i> 核心個股與大盤指標 (直達 富果 Fugle / 籌碼K線 / TradingView 線圖)
+        <i data-lucide="trending-up"></i> 核心資產與大盤指數
       </div>
       <div class="market-grid" id="market-cards-container">
         <!-- Market cards dynamically injected -->
@@ -88,88 +90,143 @@
 
     <!-- Main Content Layout Grid -->
     <div class="main-grid">
-      <!-- Left Column: Executive Daily Briefing -->
+      <!-- Left Column: Daily Briefing -->
       <aside>
         <div class="briefing-card" id="briefing-panel">
           <div class="briefing-header">
             <h2 class="briefing-title">
-              <i data-lucide="award"></i> 🕷️ 蜘蛛感應晨報 (Daily Digest)
+              <i data-lucide="award"></i> 每日財經晨報 (Daily Briefing)
             </h2>
-            <div style="font-size:12px; color:var(--text-dim);" id="briefing-date">2026-11-09</div>
+            <div style="font-size:12px; color:var(--text-dim);" id="briefing-date">載入中...</div>
           </div>
 
-          <!-- Gauge -->
+          <!-- Quantitative Sentiment Gauge -->
           <div class="sentiment-gauge-wrapper">
             <div class="gauge-label-row">
-              <span style="color:var(--text-muted);">市場情緒氣壓計</span>
-              <span class="sentiment-badge bullish" id="sentiment-badge-tag">樂觀偏多</span>
+              <span style="color:var(--text-muted); font-size:12.5px;">市場情緒氣壓計</span>
+              <span class="sentiment-badge bullish" id="sentiment-badge-tag">計算中...</span>
             </div>
             <div class="gauge-bar-bg">
-              <div class="gauge-bar-fill" id="gauge-bar-fill" style="width: 75%;"></div>
+              <div class="gauge-bar-fill" id="gauge-bar-fill" style="width: 65%;"></div>
             </div>
+            <div id="gauge-sub-metrics" style="font-size:11.5px; color:var(--text-dim); margin-top:6px; display:flex; justify-content:space-between;">
+              <span>統計中...</span>
+            </div>
+          </div>
+
+          <!-- Today's Key Schedule -->
+          <div class="briefing-subhead" style="margin-top:14px;">📅 今日重點時段與行事曆</div>
+          <div id="macro-calendar-container" class="macro-calendar-box">
+            <!-- Calendar items injected -->
           </div>
 
           <!-- Executive Summary -->
+          <div class="briefing-subhead" style="margin-top:14px;">💡 市場速覽與跨資產動態</div>
           <div class="exec-summary-text" id="exec-summary-text">
-            載入每日 AI 高階財務與加密監管導讀中...
+            載入每日重點整理中...
           </div>
 
           <!-- Focus Themes -->
-          <div class="briefing-subhead">🔥 今日三大核心焦點</div>
+          <div class="briefing-subhead">🔍 焦點議題整理</div>
           <div id="focus-themes-container">
             <!-- Focus items injected -->
           </div>
 
           <!-- Risk Warnings -->
           <div class="risk-box" id="risk-warnings-container">
-            ⚠️ 載入市場與監管重點警訊中...
+            ⚠️ 載入風險提示中...
           </div>
         </div>
       </aside>
 
-      <!-- Right Column: Live News & Intelligence Stream -->
+      <!-- Right Column: Dual Workspace (News Stream + Personal Notes) -->
       <main class="news-panel">
-        <!-- Controls & Filters -->
-        <div class="controls-card">
-          <div class="category-tabs" id="category-tabs">
-            <button class="tab-btn active" data-cat="ALL">全部情報</button>
-            <button class="tab-btn" data-cat="CRYPTO">🪙 加密資產與 SEC 監管</button>
-            <button class="tab-btn" data-cat="SEMICON">半導體/台股權值</button>
-            <button class="tab-btn" data-cat="US_TECH">美股科技巨頭</button>
-            <button class="tab-btn" data-cat="MACRO">總體經濟/Fed</button>
-            <button class="tab-btn" data-cat="FOREX">外匯與債券</button>
-            <button class="tab-btn" data-cat="COMMODITY">大宗商品</button>
-          </div>
+        <!-- Mode Switcher -->
+        <div class="workspace-mode-bar">
+          <button class="mode-tab-btn active" id="mode-btn-news">
+            即時財經新聞 (<span id="news-count-badge">0</span>)
+          </button>
+          <button class="mode-tab-btn" id="mode-btn-journal">
+            個人交易筆記 (<span id="journal-count-badge">0</span>)
+          </button>
+        </div>
 
-          <div class="filter-row">
-            <input type="text" class="search-input" id="news-search-input" placeholder="🔍 搜尋新聞標題、來源或關鍵字 (如: SEC, CoinDesk, 輝達, 黃仁勳, 比特幣)...">
-            
-            <select class="select-filter" id="sentiment-select">
-              <option value="ALL">全部情緒</option>
-              <option value="BULLISH">📈 利多 (Bullish)</option>
-              <option value="BEARISH">📉 利空 (Bearish)</option>
-              <option value="NEUTRAL">⚖️ 中立 (Neutral)</option>
-            </select>
-
-            <select class="select-filter" id="impact-select">
-              <option value="ALL">全部影響層級</option>
-              <option value="HIGH">🔴 高影響力 (High)</option>
-              <option value="MEDIUM">🟡 中影響力 (Medium)</option>
-            </select>
-          </div>
-
-          <!-- Watchlist Quick Filter -->
-          <div class="watchlist-bar">
-            <span class="watchlist-label">🎯 蜘蛛感應重點：</span>
-            <div id="watchlist-tags-container" style="display:inline-flex; gap:6px; flex-wrap:wrap;">
-              <!-- Tags injected -->
+        <!-- VIEW 1: News Intelligence Stream -->
+        <div id="workspace-news-view">
+          <div class="controls-card">
+            <div class="category-tabs" id="category-tabs">
+              <button class="tab-btn active" data-cat="ALL">全部情報</button>
+              <button class="tab-btn" data-cat="CRYPTO">🪙 加密與衍生品</button>
+              <button class="tab-btn" data-cat="SEMICON">半導體與硬體</button>
+              <button class="tab-btn" data-cat="US_TECH">美股科技</button>
+              <button class="tab-btn" data-cat="MACRO">總體經濟/Fed</button>
+              <button class="tab-btn" data-cat="FOREX">外匯與籌碼</button>
+              <button class="tab-btn" data-cat="COMMODITY">大宗商品</button>
             </div>
+
+            <div class="filter-row">
+              <input type="text" class="search-input" id="news-search-input" placeholder="🔍 搜尋標題、來源或關鍵字 (如: 台積電, 輝達, CPI, SEC, 比特幣)...">
+              
+              <select class="select-filter" id="sentiment-select">
+                <option value="ALL">全部情緒</option>
+                <option value="BULLISH">📈 利多 (Bullish)</option>
+                <option value="BEARISH">📉 利空 (Bearish)</option>
+                <option value="NEUTRAL">⚖️ 中立 (Neutral)</option>
+              </select>
+
+              <select class="select-filter" id="impact-select">
+                <option value="ALL">全部影響層級</option>
+                <option value="HIGH">🔴 高影響力 (High)</option>
+                <option value="MEDIUM">🟡 中影響力 (Medium)</option>
+              </select>
+            </div>
+
+            <!-- Watchlist Quick Filter -->
+            <div class="watchlist-bar">
+              <span class="watchlist-label">重點追蹤標籤：</span>
+              <div id="watchlist-tags-container" style="display:inline-flex; gap:6px; flex-wrap:wrap;">
+                <!-- Tags injected -->
+              </div>
+            </div>
+          </div>
+
+          <!-- News Feed Stream -->
+          <div class="news-feed" id="news-feed-container">
+            <!-- News cards injected -->
           </div>
         </div>
 
-        <!-- News Feed Stream -->
-        <div class="news-feed" id="news-feed-container">
-          <!-- News cards injected -->
+        <!-- VIEW 2: Personal Trading & Research Notes Hub -->
+        <div id="workspace-journal-view" style="display:none;">
+          <div class="journal-editor-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <h3 style="margin:0; font-size:15px; color:#f8fafc; font-weight:700;">
+                新增交易與研究筆記
+              </h3>
+              <span style="font-size:12px; color:var(--text-muted);">自動儲存於瀏覽器與伺服器 • 支援一鍵推播至 Discord</span>
+            </div>
+
+            <div style="display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap;">
+              <select id="journal-cat-select" class="select-filter" style="flex:0 0 180px;">
+                <option value="TRADING">交易覆盤</option>
+                <option value="INDUSTRY">產業研究</option>
+                <option value="MACRO">總經觀察</option>
+              </select>
+              <input type="text" id="journal-title-input" class="search-input" style="flex:1;" placeholder="筆記標題（例如：BTC 紐約盤回調進場觀察 / 台積電 CoWoS 供應鏈追蹤）...">
+            </div>
+
+            <textarea id="journal-content-input" class="search-input" rows="4" style="width:100%; resize:vertical; font-family:inherit; line-height:1.6; margin-bottom:12px;" placeholder="記錄盤勢觀察、進出場理由或基本面分析..."></textarea>
+
+            <div style="display:flex; justify-content:flex-end;">
+              <button class="btn btn-primary" id="btn-journal-add" style="font-weight:700;">
+                💾 儲存筆記
+              </button>
+            </div>
+          </div>
+
+          <div class="journal-list" id="journal-list-container">
+            <!-- Journal entries rendered here -->
+          </div>
         </div>
       </main>
     </div>
@@ -179,7 +236,7 @@
   <div class="modal-overlay" id="export-modal">
     <div class="modal-content">
       <div class="modal-header">
-        <h3 class="modal-title">📤 晨報一鍵導出與推播格式</h3>
+        <h3 class="modal-title">📤 晨報導出格式</h3>
         <button class="close-btn" id="close-modal-btn">&times;</button>
       </div>
 
@@ -187,7 +244,7 @@
         <div class="category-tabs" style="margin-bottom:14px;">
           <button class="tab-btn active" id="tab-fmt-markdown">Markdown 格式</button>
           <button class="tab-btn" id="tab-fmt-telegram">Telegram 推播格式</button>
-          <button class="tab-btn" id="tab-fmt-line">LINE Notify 格式</button>
+          <button class="tab-btn" id="tab-fmt-line">LINE 推播格式</button>
         </div>
         <div class="export-code-box" id="export-code-content">
           產出推播格式中...
@@ -203,17 +260,17 @@
     </div>
   </div>
 
-  <!-- Modal: Discord Notification Settings -->
+  <!-- Modal: Discord Notification Settings (with Live Preview) -->
   <div class="modal-overlay" id="discord-modal">
-    <div class="modal-content">
+    <div class="modal-content" style="max-width:620px;">
       <div class="modal-header">
-        <h3 class="modal-title" style="color:#5865F2;">🎮 Discord 自動化每日晨報推播</h3>
+        <h3 class="modal-title">Discord 自動推播設定</h3>
         <button class="close-btn" id="close-discord-modal-btn">&times;</button>
       </div>
 
       <div class="modal-body">
-        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;">
-          只需貼上您的 Discord 頻道 Webhook 網址，系統會在每日定時將最精華的財經與加密監管晨報，以美觀的 Discord Embed 卡片自動推送到您的伺服器頻道！
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">
+          設定 Discord Webhook 網址後，系統會在每日定時（或開機打開網頁時自動補發）將每日財經晨報自動推送至您的 Discord 頻道。
         </p>
 
         <div style="margin-bottom:12px;">
@@ -223,7 +280,7 @@
           <input type="text" id="discord-webhook-input" class="search-input" style="width:100%; font-family:monospace;" placeholder="https://discord.com/api/webhooks/...">
         </div>
 
-        <div style="display:flex; gap:12px; margin-bottom:16px;">
+        <div style="display:flex; gap:12px; margin-bottom:14px;">
           <div style="flex:1;">
             <label style="display:block; font-size:13px; font-weight:700; margin-bottom:4px; color:var(--text-main);">
               每日定時推播時間
@@ -233,95 +290,50 @@
           <div style="flex:1; display:flex; align-items:flex-end;">
             <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:700; cursor:pointer;">
               <input type="checkbox" id="discord-enable-check" checked style="width:18px; height:18px;">
-              啟用每日自動推播
+              啟用每日定時與自動補推播
             </label>
           </div>
         </div>
 
-        <div style="background:rgba(88, 101, 242, 0.12); border:1px solid rgba(88, 101, 242, 0.35); border-radius:8px; padding:12px; font-size:12.5px; color:#c7d2fe; line-height:1.6;">
-          💡 <strong>超簡單 3 步驟取得 Discord Webhook (免審核、免建立機器人)：</strong><br>
-          1. 打開 Discord，在你想接收晨報的文字頻道名稱旁點選「⚙️ <strong>編輯頻道</strong>」。<br>
-          2. 點左側「<strong>整合 (Integrations)</strong>」➔ 點選「<strong>Webhooks</strong>」➔「<strong>建立 Webhook</strong>」。<br>
-          3. 點擊「<strong>複製 Webhook 網址</strong>」，貼到上方輸入框，按下方「發送連線測試」即可！
-        </div>
-
-        <div id="discord-status-msg" style="margin-top:10px; font-size:13px; font-weight:700;"></div>
-      </div>
-
-      <div class="modal-footer">
-        <button class="btn btn-outline" id="btn-discord-test" style="border-color:#5865F2; color:#5865F2;">
-          🎮 發送連線測試
-        </button>
-        <button class="btn btn-primary" id="btn-discord-push-now" style="background:#5865F2;">
-          🚀 立刻推播今日晨報
-        </button>
-        <button class="btn btn-primary" id="btn-discord-save" style="background:#22c55e;">
-          💾 儲存設定
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal: LINE Notification Settings -->
-  <div class="modal-overlay" id="line-modal">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3 class="modal-title" style="color:#22c55e;">🔔 LINE 自動化每日推播設定</h3>
-        <button class="close-btn" id="close-line-modal-btn">&times;</button>
-      </div>
-
-      <div class="modal-body">
-        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;">
-          輸入您的 LINE 官方帳號 (Messaging API) Channel Access Token，系統將會在每日早上自動將當日最精華的財經與加密監管晨報發送至您的 LINE！
-        </p>
-
+        <!-- Push Preview Box -->
         <div style="margin-bottom:12px;">
-          <label style="display:block; font-size:13px; font-weight:700; margin-bottom:4px; color:var(--text-main);">
-            LINE Channel Access Token
-          </label>
-          <input type="password" id="line-token-input" class="search-input" style="width:100%;" placeholder="貼上 LINE Channel Access Token...">
-        </div>
-
-        <div style="display:flex; gap:12px; margin-bottom:16px;">
-          <div style="flex:1;">
-            <label style="display:block; font-size:13px; font-weight:700; margin-bottom:4px; color:var(--text-main);">
-              每日定時推播時間
-            </label>
-            <input type="text" id="line-time-input" class="search-input" style="width:100%;" value="08:30" placeholder="HH:MM (例如 08:30)">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:12.5px; font-weight:700; color:#cbd5e1;">發送內容即時預覽：</span>
+            <button class="btn btn-outline" id="btn-discord-refresh-preview" style="padding:2px 8px; font-size:11.5px;">重新預覽</button>
           </div>
-          <div style="flex:1; display:flex; align-items:flex-end;">
-            <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:700; cursor:pointer;">
-              <input type="checkbox" id="line-enable-check" checked style="width:18px; height:18px;">
-              啟用每日自動推播
-            </label>
+          <div id="discord-preview-box" class="discord-preview-card">
+            載入預覽中...
           </div>
         </div>
 
-        <div style="background:rgba(34, 197, 94, 0.1); border:1px solid rgba(34, 197, 94, 0.3); border-radius:8px; padding:12px; font-size:12.5px; color:#86efac;">
-          💡 <strong>如何取得 LINE Token (只需 1 分鐘)：</strong><br>
-          1. 登入 <a href="https://developers.line.biz/" target="_blank" style="color:#4ade80;">LINE Developers Console</a> 建立免費官方帳號。<br>
-          2. 進入 <strong>Messaging API</strong> 頁面發行 (Issue) Channel Access Token。<br>
-          3. 貼回上方點擊「儲存設定」即可！
-        </div>
-
-        <div id="line-status-msg" style="margin-top:10px; font-size:13px; font-weight:700;"></div>
+        <div id="discord-status-msg" style="margin-top:8px; font-size:13px; font-weight:700;"></div>
       </div>
 
       <div class="modal-footer">
-        <button class="btn btn-outline" id="btn-line-test" style="border-color:#22c55e; color:#22c55e;">
-          發送連線測試
+        <button class="btn btn-outline" id="btn-discord-test">
+          發送測試
         </button>
-        <button class="btn btn-primary" id="btn-line-push-now">
-          🚀 立刻推播今日晨報
+        <button class="btn btn-primary" id="btn-discord-push-now">
+          立即推播晨報
         </button>
-        <button class="btn btn-primary" id="btn-line-save" style="background:#22c55e;">
+        <button class="btn btn-primary" id="btn-discord-save" style="background:#10b981; border-color:#10b981;">
           儲存設定
         </button>
       </div>
     </div>
   </div>
 
+  <!-- Hidden legacy LINE modal elements so no JS error if referenced -->
+  <div id="line-modal" style="display:none;">
+    <button id="btn-line-modal"></button>
+    <button id="close-line-modal-btn"></button>
+    <button id="btn-line-save"></button>
+    <button id="btn-line-test"></button>
+    <button id="btn-line-push-now"></button>
+    <input id="line-token-input"><input id="line-time-input"><input type="checkbox" id="line-enable-check"><div id="line-status-msg"></div>
+  </div>
+
   <!-- Client JavaScript -->
-  <script src="app.js?v=discord_direct_v15"></script>
+  <script src="app.js?v=spidey_clean_v1"></script>
 </body>
 </html>

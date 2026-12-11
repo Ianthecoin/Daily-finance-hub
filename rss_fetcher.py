@@ -163,7 +163,8 @@ def clean_html(raw_html):
     return cleantext
 
 def parse_pubdate(pub_date_str):
-    now = datetime.datetime.now()
+    tw_tz = datetime.timezone(datetime.timedelta(hours=8))
+    now = datetime.datetime.now(tw_tz)
     now_ts = int(now.timestamp())
     if not pub_date_str:
         return now_ts, now.strftime("%Y-%m-%d %H:%M")
@@ -172,8 +173,8 @@ def parse_pubdate(pub_date_str):
         ts = int(dt.timestamp())
         if ts > now_ts:
             ts = now_ts
-        local_dt = datetime.datetime.fromtimestamp(ts)
-        return ts, local_dt.strftime("%Y-%m-%d %H:%M")
+        tw_dt = datetime.datetime.fromtimestamp(ts, tz=tw_tz)
+        return ts, tw_dt.strftime("%Y-%m-%d %H:%M")
     except Exception:
         return now_ts, now.strftime("%Y-%m-%d %H:%M")
 
@@ -245,11 +246,14 @@ def fetch_all_rss_news():
             seen_titles.add(n["title"])
             unique_news.append(n)
             
-    # Add dynamic fallback items ensuring today's hot topics are always present
-    for df in get_default_news_items():
-        if df["title"] not in seen_titles:
-            unique_news.append(df)
-            seen_titles.add(df["title"])
+    # Only inject fallback items if live RSS fetches returned nothing
+    # (prevents hardcoded items from overriding real breaking news at the top of the briefing)
+    if len(unique_news) == 0:
+        logger.warning("No live RSS items fetched; using fallback news items.")
+        for df in get_default_news_items():
+            if df["title"] not in seen_titles:
+                unique_news.append(df)
+                seen_titles.add(df["title"])
             
     # Strictly sort by real publication timestamp descending (absolute newest first!)
     unique_news.sort(key=lambda x: x.get("timestamp", 0), reverse=True)
